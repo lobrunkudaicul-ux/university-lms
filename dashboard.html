@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Главная панель')}"></head>
+<body>
+<div class="layout">
+    <aside th:replace="~{fragments :: sidebar('dashboard')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments :: topbar('Главная панель')}"></header>
+        <main class="content">
+            <div th:replace="~{fragments :: alert}"></div>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue">🎓</div>
+                    <div><div class="stat-value" th:text="${studentsCount}">0</div><div class="stat-label">Студентов</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">👨‍🏫</div>
+                    <div><div class="stat-value" th:text="${teachersCount}">0</div><div class="stat-label">Преподавателей</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">📚</div>
+                    <div><div class="stat-value" th:text="${coursesCount}">0</div><div class="stat-label">Предметов</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">👥</div>
+                    <div><div class="stat-value" th:text="${groupsCount}">0</div><div class="stat-label">Учебных групп</div></div>
+                </div>
+            </section>
+
+            <div class="grid-2">
+                <section class="card">
+                    <div class="card-header"><h2>Последние добавленные студенты</h2>
+                        <a class="link" th:href="@{/students}">Все студенты →</a></div>
+                    <ul class="list">
+                        <li th:each="s : ${latestStudents}">
+                            <div class="avatar small" th:text="${#strings.substring(s.fullName, 0, 1)}">А</div>
+                            <div class="list-main">
+                                <div class="list-title" th:text="${s.fullName}"></div>
+                                <div class="list-sub" th:text="${s.group + ' · ' + s.faculty}"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <div class="card-header"><h2>Ближайшие занятия</h2>
+                        <a class="link" th:href="@{/schedule}">Расписание →</a></div>
+                    <ul class="list">
+                        <li th:each="r : ${upcoming}">
+                            <div class="time-badge" th:text="${r.schedule.day}"></div>
+                            <div class="list-main">
+                                <div class="list-title" th:text="${r.courseName}"></div>
+                                <div class="list-sub" th:text="${r.schedule.time + ' · ауд. ' + r.schedule.room + ' · ' + r.schedule.group}"></div>
+                            </div>
+                        </li>
+                        <li th:if="${upcoming.isEmpty()}"><div class="empty">Занятий пока нет</div></li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="card">
+                <div class="card-header"><h2>Об университете</h2></div>
+                <div class="info-grid">
+                    <div><span class="info-label">Университет</span><span th:text="${universityName}"></span></div>
+                    <div><span class="info-label">Учебный год</span><span th:text="${academicYear}"></span></div>
+                    <div><span class="info-label">Текущий семестр</span><span th:text="${semester}"></span></div>
+                    <div><span class="info-label">Факультетов</span><span th:text="${faculties.size()}"></span></div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

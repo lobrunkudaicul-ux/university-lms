@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Преподаватели')}"></head>
+<body>
+<div class="layout">
+    <aside th:replace="~{fragments :: sidebar('teachers')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments :: topbar('Преподаватели')}"></header>
+        <main class="content">
+            <div th:replace="~{fragments :: alert}"></div>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 th:text="${editTeacher != null} ? 'Редактирование преподавателя' : 'Добавить преподавателя'">Добавить преподавателя</h2>
+                </div>
+                <form method="post" th:action="@{/teachers/save}" class="form-grid">
+                    <input type="hidden" name="id" th:value="${editTeacher != null} ? ${editTeacher.id} : ''">
+                    <label>ФИО<input name="fullName" required th:value="${editTeacher?.fullName}" placeholder="Асель Нурланова"></label>
+                    <label>Кафедра<input name="department" required th:value="${editTeacher?.department}" placeholder="Кафедра ..."></label>
+                    <label>Электронная почта<input type="email" name="email" required th:value="${editTeacher?.email}"></label>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit">Сохранить</button>
+                        <a th:if="${editTeacher != null}" th:href="@{/teachers}" class="btn btn-ghost">Отмена</a>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2>Преподаватели</h2>
+                    <form method="get" th:action="@{/teachers}" class="inline-form">
+                        <input name="q" th:value="${q}" placeholder="Поиск по ФИО">
+                        <button class="btn btn-ghost" type="submit">Найти</button>
+                    </form>
+                </div>
+                <div class="table-wrap">
+                    <table class="table searchable">
+                        <thead><tr><th>ID</th><th>ФИО</th><th>Кафедра</th><th>Email</th><th>Преподаваемые предметы</th><th>Действия</th></tr></thead>
+                        <tbody>
+                        <tr th:each="r : ${rows}">
+                            <td th:text="${r.teacher.id}"></td>
+                            <td class="strong" th:text="${r.teacher.fullName}"></td>
+                            <td th:text="${r.teacher.department}"></td>
+                            <td th:text="${r.teacher.email}"></td>
+                            <td>
+                                <span th:each="c : ${r.courseNames}" class="badge badge-blue" th:text="${c}" style="margin:2px"></span>
+                                <span th:if="${r.courseNames.isEmpty()}" class="muted">нет предметов</span>
+                            </td>
+                            <td class="actions">
+                                <a class="btn btn-sm btn-ghost" th:href="@{/teachers(edit=${r.teacher.id})}">Изменить</a>
+                                <form method="post" th:action="@{/teachers/{id}/delete(id=${r.teacher.id})}"
+                                      data-confirm="Удалить преподавателя? Его предметы останутся без назначения.">
+                                    <button class="btn btn-sm btn-danger" type="submit">Удалить</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <tr th:if="${rows.isEmpty()}"><td colspan="6" class="empty">Преподаватели не найдены</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

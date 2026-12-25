@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Демонстрация Singleton')}"></head>
+<body>
+<div class="layout">
+    <aside th:replace="~{fragments :: sidebar('singleton')}"></aside>
+    <div class="main">
+        <header th:replace="~{fragments :: topbar('Демонстрация Singleton')}"></header>
+        <main class="content">
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon blue">🔑</div>
+                    <div><div class="stat-value" th:text="${allModulesOk} ? 'Активен' : 'Ошибка'">Активен</div><div class="stat-label">Статус Singleton</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">1️⃣</div>
+                    <div><div class="stat-value" th:text="${createdCount}">1</div><div class="stat-label">Создано экземпляров</div></div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">⚖️</div>
+                    <div><div class="stat-value" th:text="${sameInstance}">true</div><div class="stat-label">getInstance() == getInstance()</div></div>
+                </div>
+            </section>
+
+            <div class="grid-2">
+                <section class="card">
+                    <div class="card-header"><h2>Сравнение двух обращений</h2></div>
+                    <div class="compare">
+                        <div><span class="info-label">Первый вызов getInstance()</span>
+                            <code th:text="'UniversitySystem@' + ${hash1}"></code></div>
+                        <div><span class="info-label">Второй вызов getInstance()</span>
+                            <code th:text="'UniversitySystem@' + ${hash2}"></code></div>
+                        <div class="result">
+                            <span class="info-label">Результат сравнения (first == second)</span>
+                            <span class="badge badge-green big" th:text="${sameInstance}">true</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <div class="card-header"><h2>Модули, использующие общий экземпляр</h2></div>
+                    <ul class="list">
+                        <li th:each="c : ${checks}">
+                            <div class="list-main"><div class="list-title" th:text="${c.name}"></div></div>
+                            <span class="badge" th:classappend="${c.usesSameInstance} ? 'badge-green' : 'badge-red'"
+                                  th:text="${c.usesSameInstance} ? 'Общий экземпляр' : 'Другой экземпляр'"></span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <section class="card">
+                <div class="card-header"><h2>Как реализован паттерн</h2></div>
+                <ul class="explain">
+                    <li><b>Класс:</b> <code>com.iitu.lms.singleton.UniversitySystem</code></li>
+                    <li><b>Конструктор:</b> приватный, с проверкой повторного создания.</li>
+                    <li><b>Хранение:</b> приватное static поле <code>INSTANCE</code> внутри вложенного класса <code>Holder</code>.</li>
+                    <li><b>Доступ:</b> публичный статический метод <code>getInstance()</code>.</li>
+                    <li><b>Многопоточность:</b> initialization-on-demand holder. JVM загружает <code>Holder</code> лениво и потокобезопасно, поэтому <code>synchronized</code> не нужен.</li>
+                    <li><b>Общие данные:</b> студенты, преподаватели, предметы, оценки и расписание хранятся в одном объекте. Сервисы получают его через <code>getInstance()</code>.</li>
+                </ul>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

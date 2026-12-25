@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' — University LMS'">University LMS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<aside th:fragment="sidebar(active)" class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="logo">IITU</div>
+        <div>
+            <div class="brand-title">University LMS</div>
+            <div class="brand-sub">Учебный портал</div>
+        </div>
+    </div>
+    <nav class="nav">
+        <a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active'"><span class="nav-icon">🏠</span>Главная панель</a>
+        <a th:href="@{/students}" th:classappend="${active == 'students'} ? 'active'"><span class="nav-icon">🎓</span>Студенты</a>
+        <a th:href="@{/teachers}" th:classappend="${active == 'teachers'} ? 'active'"><span class="nav-icon">👨‍🏫</span>Преподаватели</a>
+        <a th:href="@{/courses}" th:classappend="${active == 'courses'} ? 'active'"><span class="nav-icon">📚</span>Предметы</a>
+        <a th:href="@{/schedule}" th:classappend="${active == 'schedule'} ? 'active'"><span class="nav-icon">🗓️</span>Расписание</a>
+        <a th:href="@{/grades}" th:classappend="${active == 'grades'} ? 'active'"><span class="nav-icon">📊</span>Оценки</a>
+        <a th:href="@{/university}" th:classappend="${active == 'university'} ? 'active'"><span class="nav-icon">🏛️</span>Университет</a>
+        <a th:href="@{/singleton}" th:classappend="${active == 'singleton'} ? 'active'"><span class="nav-icon">🔑</span>Singleton</a>
+    </nav>
+    <div class="sidebar-footer">Design Patterns · Lab</div>
+</aside>
+
+<header th:fragment="topbar(title)" class="topbar">
+    <button class="menu-btn" type="button" onclick="toggleSidebar()" aria-label="Меню">☰</button>
+    <h1 class="page-title" th:text="${title}">Раздел</h1>
+    <div class="top-actions">
+        <input class="search" type="search" id="globalSearch" placeholder="Поиск на странице…">
+        <span class="year-badge">2026–2027</span>
+        <div class="profile">
+            <div class="avatar">АД</div>
+            <span class="profile-name">Администратор</span>
+        </div>
+    </div>
+</header>
+
+<div th:fragment="alert" th:if="${message}" th:class="'alert alert-' + ${messageType}" th:text="${message}"></div>
+</html>
